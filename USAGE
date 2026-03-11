@@ -1,0 +1,45 @@
+Usage of ./sbom:
+  -baseline string
+    	Comma-separated baseline files for mtime baseline heuristic. (default "/bin/sh,/usr/bin/bash,/usr/bin/coreutils")
+  -compare-evidence string
+    	Optional: path to previous evidence.json to diff against current evidence (requires --evidence-out).
+  -compare-out string
+    	Optional path to write evidence diff JSON.
+  -coverage
+    	Print full attribution (coverage) breakdown to stderr. (default true)
+  -dirs string
+    	Comma-separated directories to scan under root. (default "/usr/local,/opt,/app")
+  -evidence-out string
+    	Optional path to write evidence index JSON.
+  -format string
+    	Output format: cyclonedx|report (default "cyclonedx")
+  -hashlookup
+    	Query CIRCL Hashlookup for candidate hashes (only for unowned or modified files).
+  -hashlookup-url string
+    	Base URL for hash lookup; sha256 appended. (default "https://hashlookup.circl.lu/lookup/sha256/")
+  -list-unclaimed-execs
+    	List unclaimed executables (prints to stderr so stdout SBOM stays clean).
+  -list-unclaimed-execs-out string
+    	Optional path to write unclaimed executables list (one per line).
+  -mac-evidence string
+    	macOS evidence mode (darwin only): auto|none|full. auto=full when --evidence-out is set. (default "auto")
+  -mac-max-pkgs int
+    	Safety cap: max macOS packages/receipts to enumerate for ownership. (default 4000)
+  -npm-evidence string
+    	npm evidence mode: auto|none|files. auto=files when --evidence-out is set. (default "auto")
+  -npm-max-files-per-pkg int
+    	Max files to claim per npm package when npm evidence is enabled. (default 2000)
+  -npm-max-total-files int
+    	Global cap on total npm file claims (safety for huge trees). (default 200000)
+  -root string
+    	Root filesystem to scan (extracted rootfs or /). (default "/")
+  -rpm-evidence string
+    	RPM evidence mode: scanned|full (full runs rpm -ql for all packages). (default "scanned")
+  -timeout duration
+    	Timeout for external commands/HTTP. (default 2m0s)
+  -unclaimed-execs-details
+    	Print details for unclaimed executables (hash, type, size, mtime, shebang, go buildinfo).
+  -unclaimed-execs-json string
+    	Optional path to write unclaimed executables details as JSON.
+  -verify
+    	Verify OS-owned files if provider supports it. (default true)

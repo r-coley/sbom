@@ -1,0 +1,11 @@
+go build -o fast-scan-sbom fast-scan-sbom-v10.go
+
+./fast-scan-sbom \
+  --evidence-out evidence.json \
+  --compare-evidence evidence-prev.json \
+  --compare-out evidence-diff.json \
+  --list-unclaimed-execs \
+  --list-unclaimed-execs-out unclaimed-execs.txt \
+  --unclaimed-execs-details \
+  --unclaimed-execs-json unclaimed-execs-details.json \
+  > bom.json
